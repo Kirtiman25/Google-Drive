@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>My Cloud Drive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen py-10 px-4">
+    <div class="max-w-2xl mx-auto flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">My Drive</h1>
+        <a href="/logout" class="text-red-500 font-semibold hover:underline">Logout</a>
+    </div>
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md mx-auto mb-10 text-center border">
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" id="fileInput" class="hidden" required />
+            <div onclick="document.getElementById('fileInput').click()" class="border-4 border-dashed border-gray-100 p-10 rounded-xl cursor-pointer hover:bg-blue-50 transition">
+                <p class="text-gray-500">Click to upload a file</p>
+                <p id="filename" class="mt-2 text-blue-600 font-bold"></p>
+            </div>
+            <button type="submit" class="mt-4 w-full bg-blue-600 text-white py-3 rounded-xl font-bold">Upload Now</button>
+        </form>
+    </div>
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-2xl mx-auto border">
+        <h3 class="font-bold text-gray-700 mb-4">Uploaded Files</h3>
+        <div class="space-y-3">
+            <% files.forEach(file => { %>
+                <div class="flex justify-between items-center p-4 bg-slate-50 rounded-xl">
+                    <span class="truncate pr-4"><%= file.name %></span>
+                    <a href="<%= file.url %>" download class="text-blue-600 font-bold">Download</a>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('fileInput').onchange = (e) => {
+            if(e.target.files.length > 0) document.getElementById('filename').innerText = e.target.files[0].name;
+        };
+    </script>
+</body>
+</html>
